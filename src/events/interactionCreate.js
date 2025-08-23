@@ -14,12 +14,16 @@ async function handler(client,interaction) {
                 await interaction.reply("This command was not found");
         }
         else {
-            await interaction.reply({content: "This type of command is not supported yet"});
+            await interaction.reply("This type of command is not supported yet");
         }
     }
     catch(err) {
-        console.error("something went wrong in interactionCreate.js")
+        console.error("something went wrong in interactionCreate.js");
         console.error(err);
+        if(interaction.replied) 
+            interaction.editReply("Oops something went wrong please try again later!");
+        else 
+            interaction.reply("Oops something went wrong please try again later!");
     }
 }
 
